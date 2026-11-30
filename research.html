@@ -60,7 +60,7 @@
 
     <!-- template styles -->
     <link rel="stylesheet" href="assets/css/style.css" />
-    <link rel="stylesheet" href="assets/css/e-style.css" />
+    <link rel="stylesheet" href="assets/css/e-style.css?v=project-tabs-2" />
     <link rel="stylesheet" href="assets/css/responsive.css" />
 
     <style>
@@ -93,7 +93,7 @@
     </style>
 
     <script src="assets/js/preload.js"></script>
-    <script src="assets/js/research-gallery.js"></script>
+    <script src="assets/js/research-gallery.js?v=2"></script>
 </head>
 
 <body id="ResearchPage">
@@ -138,7 +138,7 @@
                     <div class="main-menu-two__wrapper-inner">
                         <div class="main-menu-two__left">
                             <div class="main-menu-two__logo">
-                                <a href="index.html"><img src="assets/images/resources/logo.png" alt=""></a>
+                                <a href="index.html"><img src="assets/images/resources/logo-2.png" alt="NC4RAI Lab"></a>
                                 <a href="https://ku.ac.ae"><img src="assets/images/resources/ku-logo.png" alt=""
                                         style="opacity: 0.85;"></a>
                             </div>
@@ -175,6 +175,41 @@
         </div><!-- /.stricky-header -->
 
 
+        <section class="container content" id="activeProjects">
+            <div class="row title">
+                <div class="col-lg-12">
+                    <div class="section-title__tagline-shape-1"></div>
+                    <span class="section-title__tagline">Active Projects</span>
+                    <div class="section-title__tagline-shape-2"></div>
+                </div>
+            </div>
+            <div class="row row-cols-3 topic-tabs" id="projectTopics">
+                <div class="col current" role="button" tabindex="0" aria-pressed="true"><h5 class="section-title">RoboGenAI</h5></div>
+                <div class="col" role="button" tabindex="0" aria-pressed="false"><h5 class="section-title">Visual-Haptics</h5></div>
+                <div class="col" role="button" tabindex="0" aria-pressed="false"><h5 class="section-title">ReefSight3D</h5></div>
+            </div>
+            <div class="row row-cols-1 topic-panel" id="projectDetails">
+                <div class="col">
+                    <div class="article">
+                        <h3><a href="https://robogenai-ku.github.io/" target="_blank" rel="noopener noreferrer">RoboGenAI - Robotics and Generative AI for Context Awareness in Marine Scenarios</a></h3>
+                        <img src="assets/images/projects/RoboGenAI.png" alt="RoboGenAI project cover" />
+                    </div>
+                </div>
+                <div class="col" hidden>
+                    <div class="article">
+                        <h3><a href="https://visualhaptics-kuqu.github.io/" target="_blank" rel="noopener noreferrer">Visual-Haptics for Remote Robot Operation, Inspection &amp; Physical Intervention</a></h3>
+                        <img src="assets/images/projects/Visual_haptics.png" alt="Visual-Haptics project cover" />
+                    </div>
+                </div>
+                <div class="col" hidden>
+                    <div class="article">
+                        <h3>ReefSight3D: Semantic 3D Software Stack for Underwater Ecological Monitoring and Marine Digital Twins</h3>
+                        <img src="assets/images/projects/ReefSight3D.png" alt="ReefSight3D project cover" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!--Research Topics Start-->
         <div class="container content" id="researchContent">
             <div class="row title">
@@ -184,8 +219,8 @@
                     <div class="section-title__tagline-shape-2"></div>
                 </div>
             </div>
-            <div class="row row-cols-3" id="researchTopics"></div>
-            <div class="row row-cols-lg-2 row-cols-1" id="researchArticles">
+            <div class="row row-cols-3 topic-tabs" id="researchTopics"></div>
+            <div class="row row-cols-lg-2 row-cols-1 topic-panel" id="researchArticles">
             </div>
         </div>
 
@@ -433,6 +468,26 @@
 
     <!-- template js -->
     <script src="assets/js/script.js"></script>
+    <script>
+        const projectTabs = document.querySelectorAll('#projectTopics > div');
+        const projectPanels = document.querySelectorAll('#projectDetails > div');
+        projectTabs.forEach((tab, index) => {
+            function selectProject() {
+                projectTabs.forEach((item, i) => {
+                    item.classList.toggle('current', i === index);
+                    item.setAttribute('aria-pressed', String(i === index));
+                    projectPanels[i].hidden = i !== index;
+                });
+            }
+            tab.addEventListener('click', selectProject);
+            tab.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    selectProject();
+                }
+            });
+        });
+    </script>
 
     <script>
     (function () {

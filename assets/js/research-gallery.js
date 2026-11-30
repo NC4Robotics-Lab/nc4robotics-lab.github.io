@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             cont.querySelector("#researchTopics").appendChild(d1);
 
-            if (key == "Neuromorphic Computing for Marine Robots") d1.click();
         }
+        cont.querySelector('#researchTopics > div')?.click();
     }
 )});

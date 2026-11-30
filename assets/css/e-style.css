@@ -82,29 +82,36 @@
     padding: 20px;
     border-radius: 16px;
 }
-#ResearchPage #researchTopics {
+
+#ResearchPage #activeProjects + #researchContent {
+    margin-top: 32px;
+}
+
+#ResearchPage .topic-tabs {
     margin-bottom: 50px;
 }
-#ResearchPage #researchTopics > div {
+
+#ResearchPage .topic-tabs > div {
     padding: 20px;
     border-radius: 6px;
 }
-#ResearchPage #researchTopics .section-title {
+#ResearchPage .topic-tabs .section-title {
     padding: 0;
     margin: 0;
 }
-#ResearchPage #researchTopics .current {
+#ResearchPage .topic-tabs .current {
     background-color: var(--foreground);
-}
-#ResearchPage #researchTopics .current * {
     color: var(--background);
 }
-#ResearchPage #researchTopics > div:not(.current):hover {
+#ResearchPage .topic-tabs .current * {
+    color: var(--background);
+}
+#ResearchPage .topic-tabs > div:not(.current):hover {
     cursor: pointer;
     background-color: var(--accent-color);
     transition: background-color 0.3s ease-in-out;
 }
-#ResearchPage #researchTopics > div:not(.current):active {
+#ResearchPage .topic-tabs > div:not(.current):active {
     scale: 0.98;
     transition: scale 0.1s ease-in-out;
 }
@@ -113,19 +120,19 @@
     padding-block: 10px 30px;
 }
 
-#ResearchPage #researchArticles {
+#ResearchPage .topic-panel {
     padding: 20px;
     border-radius: 6px;
     background-color: var(--foreground);
 }
 
-#ResearchPage #researchArticles, 
-#ResearchPage #researchArticles h3,
-#ResearchPage #researchArticles h5 {
+#ResearchPage .topic-panel,
+#ResearchPage .topic-panel h3,
+#ResearchPage .topic-panel h5 {
     color: var(--background);
 }
 
-#researchArticles .article img {
+.topic-panel .article img {
     max-width: 100%;
     border-radius: 6px;
     padding: 10px;
@@ -133,28 +140,48 @@
     margin-block: 16px;
 }
 
-#researchArticles .article p {
+#projectDetails .article img {
+    width: 900px;
+    max-width: 100%;
+    height: clamp(240px, 38vw, 450px);
+    object-fit: contain;
+    align-self: center;
+}
+
+#projectDetails .article h3 a {
+    color: var(--secondary-color);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+
+#projectDetails .article h3 a:hover,
+#projectDetails .article h3 a:focus-visible {
+    color: var(--primary-color);
+}
+
+.topic-panel .article p {
     text-align: justify;
 }
 
-#researchArticles .article {
+.topic-panel .article {
     margin-block: 10px;
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-#researchArticles .article a {
+.topic-panel .article a {
     color: var(--accent-color);
     text-decoration: underline;
 }
 
-#researchArticles .article a:hover {
+.topic-panel .article a:hover {
     color: var(--background);
     transition: color 0.3s ease-in-out;
 }
 
-#researchArticles .article a:active {
+.topic-panel .article a:active {
     color: var(--background);
     scale: 0.99;
     transition: scale 0.1s ease-in-out;
