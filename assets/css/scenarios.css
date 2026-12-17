@@ -1,0 +1,31 @@
+/* Scenario pages and title-only Research links */
+#ResearchPage #scenariosOfUse { margin-top: 65px; }
+#ResearchPage #scenariosOfUse .title { padding-bottom: 12px; }
+#ResearchPage #scenariosOfUse + #researchContent { margin-top: 65px; }
+.scenario-links { margin: 0; padding-left: 22px; }
+.scenario-links li { padding: 7px 0; }
+.scenario-links a, .scenario-main a { color: var(--accent-color, #FBAA36); text-decoration: underline; text-underline-offset: 4px; }
+.scenario-links a:hover, .scenario-main a:hover { color: #fff; }
+#ScenarioPage .main-header-two { position: relative; }
+#ScenarioPage .page-wrapper { user-select: text; }
+.scenario-main { padding-top: 38px; padding-bottom: 65px; max-width: 1180px; }
+.scenario-back { display: inline-block; font-size: 16px; margin-bottom: 25px; }
+.scenario-main h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.18; margin-bottom: 32px; overflow-wrap: break-word; }
+.scenario-section-heading { font-size: 27px; margin: 30px 0 18px; }
+.scenario-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; padding: 28px 0; border-bottom: 1px solid rgba(242,242,243,.22); }
+.scenario-overview { padding-top: 0; }
+.scenario-block h3 { font-size: 23px; line-height: 1.34; margin-bottom: 14px; }
+.scenario-copy p { margin-bottom: 14px; }
+.scenario-copy p:last-child { margin-bottom: 0; }
+.scenario-image { margin: 0; }
+.scenario-image img { display: block; max-width: 100%; width: 100%; height: auto; border-radius: 6px; }
+.scenario-image a { display: block; }
+.scenario-copy h4 { font-size: 17px; margin-top: 20px; margin-bottom: 8px; }
+.scenario-copy ul { padding-left: 22px; margin-bottom: 10px; }
+.scenario-copy li { margin-bottom: 6px; }
+.scenario-datasets { margin-top: 18px; }
+.scenario-back-bottom { margin-top: 30px; }
+@media (max-width: 991px) {
+  .scenario-block { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .scenario-main { padding-top: 24px; }
+}
