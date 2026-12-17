@@ -16,10 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
-
-
-    <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet">
 
 
     <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
@@ -126,6 +123,26 @@
     /* Makes the whole card feel interactive; keeps video boxed if ratio polyfill isn't active */
     .video-card { cursor: pointer; }
     .autoplay-video { width: 100%; height: 100%; display: block; background: #805454; }
+    .video-card .ratio > .video-play {
+        position: absolute;
+        inset: 50% auto auto 50%;
+        width: auto;
+        height: auto;
+        transform: translate(-50%, -50%);
+        z-index: 2;
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 18px;
+        background: #fff;
+        color: #0130a8;
+        font: inherit;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+    .video-card .video-play[hidden] { display: none !important; }
+    .video-card .video-play:focus-visible { outline: 3px solid #0978c9; outline-offset: 3px; }
 
     /* Force titles to render under the videos in this section */
     #researchVideosSection .video-card .card-body {
@@ -151,18 +168,10 @@
     #researchVideosSection .video-card .ratio { margin: 0; }
     </style>
 
-    <script src="assets/js/preload.js"></script>
-    <script src="assets/js/research-gallery.js?v=2"></script>
+    <script defer src="assets/js/research-gallery.js?v=2"></script>
 </head>
 
 <body id="ResearchPage">
-    <!--Start Preloader-->
-    <div class="loader js-preloader">
-        <div></div>
-        <div></div>
-        <div></div>
-    </div>
-    <!--End Preloader-->
 
     <div class="page-wrapper">
         <header class="main-header-two">
@@ -246,7 +255,7 @@
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="card project-card h-100 shadow-sm">
                         <div class="ratio ratio-16x9">
-                            <img class="project-cover" src="assets/images/projects/RoboGenAI.png" alt="RoboGenAI project cover" />
+                            <img class="project-cover" decoding="async" src="assets/images/projects/RoboGenAI.png" alt="RoboGenAI project cover" />
                         </div>
                         <div class="card-body">
                             <h5 class="card-title"><a class="stretched-link" href="https://robogenai-ku.github.io/" target="_blank" rel="noopener noreferrer">RoboGenAI - Robotics and Generative AI for Context Awareness in Marine Scenarios</a></h5>
@@ -256,7 +265,7 @@
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="card project-card h-100 shadow-sm">
                         <div class="ratio ratio-16x9">
-                            <img class="project-cover" src="assets/images/projects/Visual_haptics.png" alt="Visual-Haptics project cover" />
+                            <img class="project-cover" decoding="async" src="assets/images/projects/Visual_haptics.png" alt="Visual-Haptics project cover" />
                         </div>
                         <div class="card-body">
                             <h5 class="card-title"><a class="stretched-link" href="https://visualhaptics-kuqu.github.io/" target="_blank" rel="noopener noreferrer">Visual-Haptics for Remote Robot Operation, Inspection &amp; Physical Intervention</a></h5>
@@ -266,7 +275,7 @@
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="card project-card h-100 shadow-sm">
                         <div class="ratio ratio-16x9">
-                            <img class="project-cover" src="assets/images/projects/ReefSight3D.png" alt="ReefSight3D project cover" />
+                            <img class="project-cover" decoding="async" src="assets/images/projects/ReefSight3D.png" alt="ReefSight3D project cover" />
                         </div>
                         <div class="card-body">
                             <h5 class="card-title">ReefSight3D: Semantic 3D Software Stack for Underwater Ecological Monitoring and Marine Digital Twins</h5>
@@ -289,7 +298,7 @@
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="card scenario-card h-100 shadow-sm">
                         <div class="ratio ratio-16x9">
-                            <img class="scenario-cover" src="assets/images/scenarios/aqua-mind/scenario-aquamind.jpeg" alt="AQUAMIND: Multimodal Immersive Interaction for Underwater Exploration and Ecological Monitoring" />
+                            <img class="scenario-cover" loading="lazy" decoding="async" src="assets/images/scenarios/aqua-mind/scenario-aquamind.jpeg" alt="AQUAMIND: Multimodal Immersive Interaction for Underwater Exploration and Ecological Monitoring" />
                         </div>
                         <div class="card-body">
                             <h5 class="card-title"><a class="stretched-link" href="aquamind.html">AQUAMIND: Multimodal Immersive Interaction for Underwater Exploration and Ecological Monitoring</a></h5>
@@ -299,7 +308,7 @@
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="card scenario-card h-100 shadow-sm">
                         <div class="ratio ratio-16x9">
-                            <img class="scenario-cover" src="assets/images/scenarios/agri-mint/scenario-agrimint.jpeg" alt="AGRIMINT: Multimodal Immersive Interaction for Lab-Scale Pollination and Harvesting" />
+                            <img class="scenario-cover" loading="lazy" decoding="async" src="assets/images/scenarios/agri-mint/scenario-agrimint.jpeg" alt="AGRIMINT: Multimodal Immersive Interaction for Lab-Scale Pollination and Harvesting" />
                         </div>
                         <div class="card-body">
                             <h5 class="card-title"><a class="stretched-link" href="agrimint.html">AGRIMINT: Multimodal Immersive Interaction for Lab-Scale Pollination and Harvesting</a></h5>
@@ -340,14 +349,14 @@
                     <div class="ratio ratio-16x9">
                         <video
                         class="autoplay-video"
-                        autoplay
                         muted
                         loop
                         playsinline
-                        preload="metadata"
-                        src="content/research_videos/Video_NeuroVIO.mp4"
+                        preload="none"
+                        data-src="content/research_videos/Video_NeuroVIO.mp4"
                         title="Visual-Inertial Underwater Vehicle Pose Estimation">
                         </video>
+                        <button type="button" class="video-play" aria-label="Play Visual-Inertial Underwater Vehicle Pose Estimation">▶ Play video</button>
                     </div>
                     <div class="card-body">
                         <h5 class="card-title">Visual-Inertial Underwater Vehicle Pose Estimation</h5>
@@ -361,14 +370,14 @@
                     <div class="ratio ratio-16x9">
                         <video
                         class="autoplay-video"
-                        autoplay
                         muted
                         loop
                         playsinline
-                        preload="metadata"
-                        src="content/research_videos/Video_Semantic 3D Underwater Scene Analysis for Ecological Monitoring_.mp4"
+                        preload="none"
+                        data-src="content/research_videos/Video_Semantic 3D Underwater Scene Analysis for Ecological Monitoring_.mp4"
                         title="Semantic 3D Underwater Scene Analysis">
                         </video>
+                        <button type="button" class="video-play" aria-label="Play Semantic 3D Underwater Scene Analysis">▶ Play video</button>
                     </div>
                     <div class="card-body">
                         <h5 class="card-title">Semantic 3D Underwater Scene Analysis</h5>
@@ -382,14 +391,14 @@
                     <div class="ratio ratio-16x9">
                         <video
                         class="autoplay-video"
-                        autoplay
                         muted
                         loop
                         playsinline
-                        preload="metadata"
-                        src="content/research_videos/Video_Neuromorphic Multi Robot Navigation.mp4"
+                        preload="none"
+                        data-src="content/research_videos/Video_Neuromorphic Multi Robot Navigation.mp4"
                         title="Neuromorphic Multi Robot Navigation">
                         </video>
+                        <button type="button" class="video-play" aria-label="Play Neuromorphic Multi Robot Navigation">▶ Play video</button>
                     </div>
                     <div class="card-body">
                         <h5 class="card-title">Neuromorphic Multi Robot Navigation</h5>
@@ -403,14 +412,14 @@
                     <div class="ratio ratio-16x9">
                         <video
                         class="autoplay-video"
-                        autoplay
                         muted
                         loop
                         playsinline
-                        preload="metadata"
-                        src="content/research_videos/Multiocular Perception for Autonomous Underwater Monitoring.mp4"
+                        preload="none"
+                        data-src="content/research_videos/Multiocular Perception for Autonomous Underwater Monitoring.mp4"
                         title="Multiocular Perception for Autonomous Underwater Monitoring">
                         </video>
+                        <button type="button" class="video-play" aria-label="Play Multiocular Perception for Autonomous Underwater Monitoring">▶ Play video</button>
                     </div>
                     <div class="card-body">
                         <h5 class="card-title">Multiocular Perception for Autonomous Underwater Monitoring</h5>
@@ -496,10 +505,6 @@
 
     </div><!-- /.page-wrapper -->
 
-
-
-    </div><!-- /.page-wrapper -->
-
     <div class="mobile-nav__wrapper">
         <div class="mobile-nav__overlay mobile-nav__toggler"></div>
         <!-- /.mobile-nav__overlay -->
@@ -533,97 +538,141 @@
 
     <div class="gallery-wrapper" id="galleryWrapper"></div>
 
-    <script src="assets/js/jquery-3.6.0.min.js"></script>
-    <script src="assets/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/jarallax.min.js"></script>
-    <script src="assets/js/jquery.ajaxchimp.min.js"></script>
-    <script src="assets/js/jquery.appear.min.js"></script>
-    <script src="assets/js/swiper.min.js"></script>
-    <script src="assets/js/jquery.magnific-popup.min.js"></script>
-    <script src="assets/js/jquery.validate.min.js"></script>
-    <script src="assets/js/odometer.min.js"></script>
-    <script src="assets/js/wNumb.min.js"></script>
-    <script src="assets/js/wow.js"></script>
-    <script src="assets/js/isotope.js"></script>
-    <script src="assets/js/owl.carousel.min.js"></script>
-    <script src="assets/js/jquery-ui.js"></script>
-    <script src="assets/js/jquery.nice-select.min.js"></script>
-    <script src="assets/js/twentytwenty.js"></script>
-    <script src="assets/js/jquery.event.move.js"></script>
-    <script src="assets/js/marquee.min.js"></script>
-    <script src="assets/js/jquery.circleType.js"></script>
-    <script src="assets/js/jquery.fittext.js"></script>
-    <script src="assets/js/jquery.lettering.min.js"></script>
-    <script src="assets/js/typed-2.0.11.js"></script>
-    <script src="assets/js/jquery-sidebar-content.js"></script>
-    <script src="assets/js/aos.js"></script>
-    <script src="assets/js/countdown.min.js"></script>
+    <script defer src="assets/js/jquery-3.6.0.min.js"></script>
+    <script defer src="assets/js/bootstrap.bundle.min.js"></script>
+    <script defer src="assets/js/jarallax.min.js"></script>
+    <script defer src="assets/js/jquery.ajaxchimp.min.js"></script>
+    <script defer src="assets/js/jquery.appear.min.js"></script>
+    <script defer src="assets/js/swiper.min.js"></script>
+    <script defer src="assets/js/jquery.magnific-popup.min.js"></script>
+    <script defer src="assets/js/jquery.validate.min.js"></script>
+    <script defer src="assets/js/odometer.min.js"></script>
+    <script defer src="assets/js/wNumb.min.js"></script>
+    <script defer src="assets/js/wow.js"></script>
+    <script defer src="assets/js/isotope.js"></script>
+    <script defer src="assets/js/owl.carousel.min.js"></script>
+    <script defer src="assets/js/jquery-ui.js"></script>
+    <script defer src="assets/js/jquery.nice-select.min.js"></script>
+    <script defer src="assets/js/twentytwenty.js"></script>
+    <script defer src="assets/js/jquery.event.move.js"></script>
+    <script defer src="assets/js/marquee.min.js"></script>
+    <script defer src="assets/js/jquery.circleType.js"></script>
+    <script defer src="assets/js/jquery.fittext.js"></script>
+    <script defer src="assets/js/jquery.lettering.min.js"></script>
+    <script defer src="assets/js/typed-2.0.11.js"></script>
+    <script defer src="assets/js/jquery-sidebar-content.js"></script>
+    <script defer src="assets/js/aos.js"></script>
+    <script defer src="assets/js/countdown.min.js"></script>
 
 
 
 
-    <script src="assets/js/gsap/gsap.js"></script>
-    <script src="assets/js/gsap/ScrollTrigger.js"></script>
-    <script src="assets/js/gsap/SplitText.js"></script>
+    <script defer src="assets/js/gsap/gsap.js"></script>
+    <script defer src="assets/js/gsap/ScrollTrigger.js"></script>
+    <script defer src="assets/js/gsap/SplitText.js"></script>
 
     <!-- template js -->
-    <script src="assets/js/script.js"></script>
+    <script defer src="assets/js/script.js"></script>
 
     <script>
     (function () {
-        // Find all cards and their videos
-        const cards  = Array.from(document.querySelectorAll(".video-card"));
-        const videos = Array.from(document.querySelectorAll(".autoplay-video"));
+        // Media files are not requested until a card enters the viewport
+        // or a visitor explicitly chooses to play it.
+        const cards = Array.from(document.querySelectorAll("#researchVideosSection .video-card"));
+        const previews = cards.map(card => ({
+            card,
+            video: card.querySelector("video"),
+            button: card.querySelector(".video-play"),
+            visible: false
+        }));
+        const preferManual = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+            Boolean(navigator.connection && navigator.connection.saveData);
+        let active = null;
 
-        // Ensure silent autoplay on load (muted + loop is already in HTML)
-        videos.forEach(v => {
-        // In case the browser delays autoplay, keep it muted and try to play
-        const startSilent = () => {
-            v.muted = true;
-            v.removeAttribute("controls");
-            v.play().catch(() => {});
-        };
-        if (v.readyState >= 1) startSilent();
-        else v.addEventListener("loadedmetadata", startSilent, { once: true });
-        });
-
-        // Activate one video (unmute + show controls), keep others silent
-        function activateVideo(targetVideo) {
-        videos.forEach(o => {
-            if (o !== targetVideo) {
-            o.muted = true;
-            o.removeAttribute("controls");
-            if (o.paused) o.play().catch(() => {});
+        function prepare(item, retry = false) {
+            const v = item.video;
+            if (!v.hasAttribute("src")) {
+                v.src = v.dataset.src;
+            } else if (retry && v.error) {
+                v.load();
             }
-        });
-        targetVideo.muted = false;
-        targetVideo.setAttribute("controls", "");
-        targetVideo.play().catch(() => {
-            // If autoplay-with-sound is blocked, at least the controls are visible
-            targetVideo.setAttribute("controls", "");
-        });
         }
 
-        // Clicking ANYWHERE on the card toggles sound for its video
-        cards.forEach(card => {
-        const v = card.querySelector(".autoplay-video");
-        if (!v) return;
+        function playPreview(item) {
+            if (preferManual || document.hidden || !item.visible || active === item) return;
+            if (active && !active.video.paused) return;
+            const v = item.video;
+            prepare(item);
+            v.muted = true;
+            v.controls = false;
+            v.play().catch(() => { if (!v.controls && v.paused) item.button.hidden = false; });
+        }
 
-        card.addEventListener("click", (e) => {
-            // Don't interrupt built-in control clicks (scrubber, buttons)
-            const tag = (e.target || {}).tagName || "";
-            if (tag === "BUTTON" || tag === "INPUT" || tag === "TRACK") return;
-            activateVideo(v);
-        });
-
-        // Keyboard accessibility
-        card.setAttribute("tabindex", "0");
-        card.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            activateVideo(v);
+        function activate(item) {
+            if (active && active !== item) {
+                active.video.pause();
+                active.video.muted = true;
+                active.video.controls = false;
+                active.button.hidden = false;
             }
+            active = item;
+            previews.forEach(other => {
+                if (other !== item) {
+                    other.video.pause();
+                    other.video.muted = true;
+                    other.video.controls = false;
+                }
+            });
+            const v = item.video;
+            prepare(item, true);
+            v.controls = true;
+            v.muted = false;
+            item.button.hidden = true;
+            v.play().catch(() => { /* Native controls remain available. */ });
+        }
+
+        previews.forEach(item => {
+            const { card, video: v, button } = item;
+            v.addEventListener("playing", () => { button.hidden = true; });
+            v.addEventListener("pause", () => {
+                if (!v.controls) button.hidden = false;
+            });
+            v.addEventListener("error", () => {
+                v.controls = false;
+                button.textContent = "Retry video";
+                button.hidden = false;
+            });
+            card.addEventListener("click", e => {
+                // Let the browser handle its own media controls.
+                if (e.target === v && v.controls) return;
+                activate(item);
+            });
+            // The native button provides keyboard activation without adding
+            // redundant tab stops or intercepting video-control keys.
         });
+
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    const item = previews.find(p => p.card === entry.target);
+                    if (!item) return;
+                    item.visible = entry.isIntersecting && entry.intersectionRatio >= 0.15;
+                    if (item.visible) {
+                        playPreview(item);
+                    } else {
+                        item.video.pause();
+                    }
+                });
+            }, { threshold: [0, 0.15] });
+            previews.forEach(item => observer.observe(item.card));
+        }
+        // If IntersectionObserver is unavailable, the play buttons still work.
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                previews.forEach(item => item.video.pause());
+            } else {
+                previews.forEach(playPreview);
+            }
         });
     })();
     </script>
