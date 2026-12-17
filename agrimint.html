@@ -69,7 +69,7 @@
         #ScenarioPage .scenario-use-case-list {
             list-style: disc;
             padding-left: 1.4rem;
-            margin: 0.75rem 0 1.75rem;
+            margin: 0.75rem 0 0.9rem;
         }
         #ScenarioPage .scenario-use-case-list li {
             margin: 0.65rem 0;
@@ -91,6 +91,34 @@
         #ScenarioPage .scenario-use-case-list a:focus-visible {
             outline: 2px solid currentColor;
             outline-offset: 4px;
+        }
+        #ScenarioPage .scenario-use-case-submission {
+            margin: 0 0 1.5rem;
+            padding: 0.75rem 1rem;
+            border-left: 3px solid #73c9ff;
+            border-radius: 0 4px 4px 0;
+            background: rgba(115, 201, 255, 0.09);
+            color: #f4f7fc;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        #ScenarioPage .scenario-use-case-submission p {
+            margin: 0;
+            color: inherit;
+        }
+        #ScenarioPage .scenario-use-case-submission a {
+            color: #f4f7fc;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+        }
+        #ScenarioPage .scenario-use-case-submission a:hover,
+        #ScenarioPage .scenario-use-case-submission a:focus-visible {
+            color: #73c9ff;
+        }
+        #ScenarioPage .scenario-use-case-submission a:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 3px;
         }
         #associated-use-cases { scroll-margin-top: 9rem; }
     </style>
@@ -181,11 +209,14 @@
                     </a>
                 </figure>
             </section>
-            <h2 class="scenario-section-heading" id="associated-use-cases">Associated Use Cases</h2>
+            <h2 class="scenario-section-heading" id="associated-use-cases">Use Cases</h2>
             <ul class="scenario-use-case-list">
                 <li id="strawberry-pollination"><a href="usecase/agrimint-strawberry-pollination.html">AGRIMINT: Strawberry Flower Pollination</a></li>
                 <li id="tomato-harvesting"><a href="usecase/agrimint-tomato-harvesting.html">AGRIMINT: Tomato Fruit Harvesting</a></li>
             </ul>
+            <aside class="scenario-use-case-submission" aria-label="Propose a new use case">
+                <p>If a relevant use case is not listed above, please use the <a href="https://nc4robotics-lab.github.io/usecase/Use_Case_Submission_Template.docx" download>Use Case Submission Template (.docx)</a> to propose a new one.</p>
+            </aside>
             <a class="scenario-back scenario-back-bottom" href="research.html#scenariosOfUse">← Back to Research</a>
         </main>
     </div>
